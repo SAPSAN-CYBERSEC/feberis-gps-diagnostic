@@ -6,7 +6,7 @@ The application verifies that the Feberis Pro GPS module sends valid NMEA data i
 
 ## Download
 
-[Download `feberis_gps_diag.fap`](./feberis_gps_diag.fap)
+[Download the latest `feberis_gps_diag.fap`](https://github.com/SAPSAN-CYBERSEC/feberis-gps-diagnostic/releases/latest/download/feberis_gps_diag.fap)
 
 ## Installation
 
