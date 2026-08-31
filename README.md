@@ -1,4 +1,4 @@
-# Feberis Pro
+# Feberis GPS Diagnostic
 
 Official GPS diagnostic application for the [SAPSAN Feberis Pro](https://sapsan-sklep.pl/en/products/feberis-pro-en) expansion module for Flipper Zero.
 
@@ -65,4 +65,3 @@ Possible results:
 Product information and ordering:
 
 [Feberis Pro at the official SAPSAN Store](https://sapsan-sklep.pl/en/products/feberis-pro-en)
-
