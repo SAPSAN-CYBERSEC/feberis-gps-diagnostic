@@ -6,11 +6,19 @@ The application verifies that the Feberis Pro GPS module sends valid NMEA data i
 
 ## Download
 
-[Download the latest `feberis_gps_diag.fap`](https://github.com/SAPSAN-CYBERSEC/feberis-gps-diagnostic/releases/latest/download/feberis_gps_diag.fap)
+Flipper Zero apps are built for a specific firmware API. Download the file that matches your firmware:
+
+| Firmware | File |
+|---|---|
+| Official firmware 1.5.x | [`feberis_gps_diag.fap`](https://github.com/SAPSAN-CYBERSEC/feberis-gps-diagnostic/releases/latest/download/feberis_gps_diag.fap) |
+| Unleashed unlshd-097 | [`feberis_gps_diag_unleashed.fap`](https://github.com/SAPSAN-CYBERSEC/feberis-gps-diagnostic/releases/latest/download/feberis_gps_diag_unleashed.fap) |
+| Momentum mntm-012 | [`feberis_gps_diag_momentum.fap`](https://github.com/SAPSAN-CYBERSEC/feberis-gps-diagnostic/releases/latest/download/feberis_gps_diag_momentum.fap) |
+
+Your firmware version is shown in **Settings → About** on the Flipper Zero.
 
 ## Installation
 
-1. Download `feberis_gps_diag.fap`.
+1. Download the file for your firmware.
 2. Copy it to the `apps/GPIO` directory on the Flipper Zero SD card.
 3. Connect Feberis Pro to the Flipper Zero.
 4. Open **Apps → GPIO → Feberis GPS Diag**.
@@ -25,7 +33,9 @@ It tests GPS communication in these modes:
 2. CC1101 430 MHz — switches: `DOWN / UP / UP`
 3. CC1101 900 MHz — switches: `UP / UP / UP`
 
-For each mode, set the switches as shown on the Flipper Zero screen and press **OK**. The application waits for a new valid NMEA message before passing the mode.
+For each mode, set the switches as shown on the Flipper Zero screen and press **OK**. The application listens for up to 12 seconds and finishes the step about 1.5 seconds after the first new valid NMEA message.
+
+The GPS module of some Feberis Pro units sends data at 115200 baud, of others at 9600 baud. The application tries 115200 baud first and switches to 9600 baud when no valid NMEA arrives. The final report shows the speed at which the GPS works.
 
 A GPS position fix is not required to pass the communication test. Valid NMEA data confirms that the GPS module and its UART connection are operating.
 
@@ -33,7 +43,7 @@ A GPS position fix is not required to pass the communication test. Valid NMEA da
 
 After all three tests, the application:
 
-- displays a three-page diagnostic report on the Flipper Zero screen;
+- displays a three-page diagnostic report on the Flipper Zero screen (**DOWN** for the next page, **UP** or **BACK** for the previous one);
 - tells the user when to take a photo of each page;
 - saves a detailed text report as `report.txt`.
 
@@ -52,9 +62,11 @@ Possible results:
 | `BAD NMEA` | UART data was received, but no valid NMEA message was detected. |
 | `UART BUSY` | Another Flipper service is using LPUART pins 15 and 16. |
 
+Press **BACK** to exit the application. On the report pages **BACK** first returns to the previous page.
+
 ## Technical information
 
-- UART: LPUART, `115200 baud`, `8N1`
+- UART: LPUART, `8N1`, `115200 baud` or `9600 baud` (detected automatically)
 - Flipper Zero LPUART TX: physical pin 15
 - Flipper Zero LPUART RX / GPS data input: physical pin 16
 - The application is receive-only and disables its TX direction.
